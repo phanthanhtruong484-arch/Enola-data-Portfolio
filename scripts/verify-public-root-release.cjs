@@ -119,13 +119,17 @@ must(growth.includes("海外 B2B 项目 · 历史 Facebook 账号"), "Anonymized
 must(reviewJs.includes("AI 辅助") || reviewJs.includes("产品局部图"), "Visual attribution note missing in review gallery");
 
 for (const videoId of ["1xuDMGJbNw4RZt9nBuyLkjy7Hl6MZZm6y", "15m5TOYZh90NUqTmSbHget8BJbeBEhLKE"]) {
-  must(projects.includes(videoId) && review.includes(videoId), "Preserved full TVC link is missing: " + videoId);
+  must(!projects.includes(videoId) && !review.includes(videoId), "Unredacted raw brand end-card link is public: " + videoId);
+}
+for (const id of ["m3-launch-tvc", "m3-new-release", "m3-social-comparison", "m3-rhythm-creative", "m3-demonstration", "m3-asmr", "v1-cordless-demo", "v1-cordless-full"]) {
+  must(projects.includes('data-portfolio-video="' + id + '"') && review.includes('data-portfolio-video="' + id + '"'), "New portfolio film not deployed: " + id);
 }
 for (const rel of [
   "assets/video/creator-staircase-7s.mp4",
   "assets/video/creator-livingroom-7s.mp4",
   "assets/video/thanksgiving-tvc.mp4",
   "assets/video/christmas-tvc.mp4",
+  "assets/video/v1-cordless-demo-4x5-tail-neutral.mp4",
   "assets/projects/thanksgiving-tvc-poster.jpg",
   "assets/projects/christmas-tvc-poster.jpg",
   "assets/projects/m3-yellow-main.webp",
