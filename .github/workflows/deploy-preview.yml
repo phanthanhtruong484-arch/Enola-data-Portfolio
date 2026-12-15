@@ -11,7 +11,7 @@ on:
         description: "Source branch, tag, or commit SHA from ptevsoh-alt/Enola-data"
         required: false
         type: string
-        default: "75065bd3a0ab13eec76852e0ac598014f45153b8"
+        default: "9228e7f79ea81bd048ca9e1083fb339e1181d829"
 
 # GitHub Pages project site is served from:
 # https://ptevsoh-alt.github.io/Enola-data-Portfolio/
@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ptevsoh-alt/Enola-data
-          ref: ${{ inputs.source_ref || '75065bd3a0ab13eec76852e0ac598014f45153b8' }}
+          ref: ${{ inputs.source_ref || '9228e7f79ea81bd048ca9e1083fb339e1181d829' }}
           ssh-key: ${{ secrets.ENOLA_DATA_DEPLOY_KEY }}
           path: source
           persist-credentials: false
@@ -50,15 +50,6 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: source/package-lock.json
-      - name: Print updated site asset hashes
-        run: |
-          node -e '
-          const fs = require("fs"), path = require("path"), crypto = require("crypto");
-          for (const f of ["growth.js","growth.css","role-journeys.js","projects.js","review/index.html"]) {
-            const b = fs.readFileSync(path.join("source/site", f));
-            console.log(f, b.length, crypto.createHash("sha256").update(b).digest("hex"));
-            }
-            '
             
       - name: Validate final merged source and public site
         working-directory: source
